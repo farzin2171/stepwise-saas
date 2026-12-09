@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Adapters for the Authorization module (persistence, outbound calls). Referenced
+       only by the Platform API host. Will own the 'authorization' PostgreSQL schema. -->
+
+  <ItemGroup>
+    <ProjectReference Include="../Stepwise.Modules.Authorization.Core/Stepwise.Modules.Authorization.Core.csproj" />
+  </ItemGroup>
+
+</Project>

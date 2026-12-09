@@ -1,0 +1,37 @@
+# Normalise line endings so formatting checks never fail because of a
+# contributor's platform (FR-038). Git stores LF; working-tree endings are
+# decided per pattern below.
+* text=auto
+
+# Source and config: LF everywhere, including on Windows checkouts.
+*.cs        text eol=lf diff=csharp
+*.csproj    text eol=lf
+*.slnx      text eol=lf
+*.props     text eol=lf
+*.targets   text eol=lf
+*.json      text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.md        text eol=lf
+*.sh        text eol=lf
+*.sql       text eol=lf
+*.tsx       text eol=lf
+*.ts        text eol=lf
+.editorconfig  text eol=lf
+.gitattributes text eol=lf
+.gitignore     text eol=lf
+Dockerfile*    text eol=lf
+
+# PowerShell keeps CRLF: some Windows PowerShell hosts are still unhappy with LF.
+*.ps1       text eol=crlf
+*.psm1      text eol=crlf
+
+# Never touch these.
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.ico       binary
+*.pdf       binary
+*.zip       binary
+*.snk       binary

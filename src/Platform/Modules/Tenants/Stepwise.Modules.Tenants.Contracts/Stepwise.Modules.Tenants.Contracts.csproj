@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The public surface of the Tenants module. Another module may reference
+       this project and nothing else in the module. Empty by design in this
+       feature: the emptiness is the contract. -->
+
+</Project>

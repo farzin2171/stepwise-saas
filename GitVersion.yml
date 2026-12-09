@@ -1,0 +1,40 @@
+# Version numbers are derived from git history and tags. No tracked file in this
+# repository contains a version number maintained by hand (FR-039, SC-008).
+#
+# Workflow: GitHubFlow. Trunk-based development with short-lived branches, which
+# is the branching model CONTRIBUTING.md documents and chapter 00 teaches. The
+# built-in GitHubFlow/v1 preset supplies the branch rules; only the deviations
+# from it are written out below, so this file stays readable and so an upgrade
+# of GitVersion brings its improvements with it.
+workflow: GitHubFlow/v1
+
+# `main` is the trunk. A release version comes from a tag on a commit that is on
+# this branch, and from nowhere else (FR-040).
+branches:
+  main:
+    regex: ^master$|^main$
+
+# Tags are written `v1.2.3`; the `v` is a prefix, not part of the version. The
+# `?` is not optional punctuation - GitVersion parses `next-version` with this
+# same expression, so a mandatory `v` makes a bare `0.1.0` below unparseable.
+# (Found by running the tool, not by reading the documentation.)
+tag-prefix: '[vV]?'
+
+# Where counting starts before the first tag exists. 0.1.0 rather than 1.0.0
+# says plainly that nothing here has promised backward compatibility yet.
+next-version: '0.1.0'
+
+# Semantic version bumps come from the commit message, which this repository
+# already constrains to Conventional Commits via the `pr-title` check - and
+# because merges are squashed, the pull request title IS the commit message on
+# `main`. So the title that CONTRIBUTING.md asks for is the thing that moves the
+# version, and there is no second convention to learn.
+#
+# `feat:` -> minor, `fix:`/`perf:` -> patch, `!` or BREAKING CHANGE -> major.
+major-version-bump-message: '^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([\w\-\.\/ ]*\))?(!:|:.*\n\n((.+\n)+\n)?BREAKING CHANGE:\s.+)'
+minor-version-bump-message: '^(feat)(\([\w\-\.\/ ]*\))?:'
+patch-version-bump-message: '^(fix|perf)(\([\w\-\.\/ ]*\))?:'
+# Anything else - docs, ci, chore, test, refactor - does not move the version on
+# its own. It still gets a build number, because every build is identifiable.
+no-bump-message: '^(build|chore|ci|docs|refactor|revert|style|test)(\([\w\-\.\/ ]*\))?:'
+commit-message-incrementing: Enabled

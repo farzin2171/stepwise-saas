@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Adapters for the Tenants module (persistence, outbound calls). Referenced
+       only by the Platform API host. Will own the 'tenants' PostgreSQL schema. -->
+
+  <ItemGroup>
+    <ProjectReference Include="../Stepwise.Modules.Tenants.Core/Stepwise.Modules.Tenants.Core.csproj" />
+  </ItemGroup>
+
+</Project>

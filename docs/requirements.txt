@@ -1,0 +1,19 @@
+# Documentation site dependencies, pinned.
+#
+# Pinned exactly, not with a range, because the docs build is a required check:
+# a release of any of these on a Tuesday afternoon must not turn a green pull
+# request red for reasons the author did not cause. Dependabot proposes the
+# upgrades (see .github/dependabot.yml) and the docs job proves them.
+#
+# Mermaid needs no package: it is rendered by pymdownx.superfences plus the
+# Mermaid script that Material loads, both configured in mkdocs.yml.
+# Search needs no package: it ships with Material.
+
+mkdocs==1.6.1
+# Material for MkDocs announces end of life on 2027-05-05, with critical fixes
+# and security updates until then; the same team's maintained successor is
+# Zensical, which reads an existing mkdocs.yml. Noted here rather than acted on:
+# this is a pinned, working dependency with eighteen months of support left, and
+# migrating a four-page site is cheap whenever we choose to.
+mkdocs-material==9.8.2
+pymdown-extensions==13.1.2

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- xUnit v3 test projects are executables. See chapter 00 for why v3. -->
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Versions live in Directory.Packages.props (FR-005). -->
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Identity\Stepwise.Identity\Stepwise.Identity.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Stepwise.Platform.Api\Stepwise.Platform.Api.csproj" />
+    <ProjectReference Include="..\..\src\Portal\Stepwise.Portal.Bff\Stepwise.Portal.Bff.csproj" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\Stepwise.BuildingBlocks.Observability\Stepwise.BuildingBlocks.Observability.csproj" />
+  </ItemGroup>
+
+
+</Project>

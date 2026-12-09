@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    The modular monolith host. It is the composition root for all three
+    modules, and the only project that may reference a module's Infrastructure
+    project - the architecture tests in Phase 5 enforce that.
+  -->
+
+  <ItemGroup>
+    <ProjectReference Include="../../BuildingBlocks/Stepwise.BuildingBlocks.Observability/Stepwise.BuildingBlocks.Observability.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Modules/Tenants/Stepwise.Modules.Tenants.Infrastructure/Stepwise.Modules.Tenants.Infrastructure.csproj" />
+    <ProjectReference Include="../Modules/Users/Stepwise.Modules.Users.Infrastructure/Stepwise.Modules.Users.Infrastructure.csproj" />
+    <ProjectReference Include="../Modules/Authorization/Stepwise.Modules.Authorization.Infrastructure/Stepwise.Modules.Authorization.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

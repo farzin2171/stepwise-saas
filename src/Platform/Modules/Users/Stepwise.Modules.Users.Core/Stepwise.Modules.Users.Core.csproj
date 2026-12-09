@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Domain logic for the Users module. May reference its own Contracts and
+       nothing else - never Infrastructure. -->
+
+  <ItemGroup>
+    <ProjectReference Include="../Stepwise.Modules.Users.Contracts/Stepwise.Modules.Users.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

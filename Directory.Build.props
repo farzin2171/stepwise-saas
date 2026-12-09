@@ -1,0 +1,72 @@
+<Project>
+
+  <!--
+    Build settings for every project in the repository. Nothing here is
+    per-project: a setting that belongs to one project belongs in its .csproj.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!--
+      FR-004: warnings are errors. This is the whole point of the setting — a
+      warning nobody fixes is a warning nobody reads, and twelve phases of
+      accumulated warnings would bury the one that matters.
+    -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <!--
+      Code-style (IDExxxx) rules are checked by the `dotnet format` step in
+      CI (its verify flag makes a style drift fail the build there), not during
+      a local build. Turning this on would make every style preference a build
+      error, which is a different and much sharper tool than this phase needs.
+    -->
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Deterministic output so the same source produces the same bytes. -->
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!--
+    Versioning (FR-039, FR-041).
+
+    There is no version number in this file, and there is none in any other
+    tracked file. The version arrives from GitVersion, which derives it from git
+    history and tags, and the `build-test` job in .github/workflows/ci.yml puts
+    it in the environment before calling `dotnet build`.
+
+    Outside CI these variables are empty, and that is deliberate: a local build
+    gets the SDK's own default rather than a fabricated number. The marker below
+    is what lets a running process tell the two apart - see StepwiseBuild.
+  -->
+  <PropertyGroup Condition="'$(GITVERSION_INFORMATIONALVERSION)' != ''">
+    <Version>$(GITVERSION_SEMVER)</Version>
+    <InformationalVersion>$(GITVERSION_INFORMATIONALVERSION)</InformationalVersion>
+    <!--
+      The SDK otherwise appends `+<commit sha>` to whatever it is given.
+      GitVersion's value already ends in the sha, so the default produces
+      `...Sha.b1e537f.b1e537f` - which was found by running a host and reading
+      its startup line, not by reasoning about it. Off, so the version reported
+      at runtime is exactly the one GitVersion computed.
+    -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(GITVERSION_INFORMATIONALVERSION)' != ''">
+    <AssemblyMetadata Include="Stepwise.VersionSource" Value="GitVersion" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,62 @@
+name: Bug report
+description: Something in the repository does not do what the guide says it does.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. The most useful bug report is one someone
+        else can reproduce without asking you anything.
+
+        **Do not include secrets.** Tokens, connection strings and client
+        secrets have a way of ending up in pasted logs. Redact before you paste.
+
+  - type: input
+    id: phase
+    attributes:
+      label: Which phase or chapter
+      description: The chapter you were following, or the part of the repository involved.
+      placeholder: "Chapter 00, the 'Run it locally' section"
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected to happen
+      description: Quote the guide if it told you to expect something specific.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What actually happened
+      description: Include the error message in full, as text rather than a screenshot.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: From a fresh clone, if you can.
+      placeholder: |
+        1. git clone ...
+        2. docker compose -f deploy/docker-compose.yml up -d
+        3. dotnet test Stepwise.slnx
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: |
+        Operating system, and the output of `dotnet --info` trimmed to the SDK
+        version. Add the Docker version if the problem involves the local
+        environment.
+      render: text
+    validations:
+      required: false

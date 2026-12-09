@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Domain logic for the Tenants module. May reference its own Contracts and
+       nothing else - never Infrastructure. -->
+
+  <ItemGroup>
+    <ProjectReference Include="../Stepwise.Modules.Tenants.Contracts/Stepwise.Modules.Tenants.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

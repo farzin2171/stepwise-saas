@@ -59,7 +59,7 @@ that a broken internal link block a pull request, and a check that only advises 
 block anything.
 
 Note what is *not* required: `docs.yml`, the workflow that publishes the site. It runs only
-on push to `main`, so it never reports on a pull request — and a required check that never
+on push to `master`, so it never reports on a pull request — and a required check that never
 reports blocks every merge, permanently. The protection on a pull request is the `docs` job,
 which runs the identical command against the identical pinned dependencies, so a green pull
 request cannot fail at publish time.

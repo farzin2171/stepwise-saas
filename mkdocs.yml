@@ -12,7 +12,7 @@ site_description: >-
 site_url: https://farzin2171.github.io/stepwise-saas/
 repo_url: https://github.com/farzin2171/stepwise-saas
 repo_name: stepwise-saas
-edit_uri: edit/main/docs/
+edit_uri: edit/master/docs/
 
 docs_dir: docs
 strict: true

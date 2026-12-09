@@ -111,7 +111,7 @@ entries that earned the file its place. See
 
 ## Every automated check, and what it protects against
 
-Five checks must pass before anything reaches `main`. The useful way to read the list is
+Five checks must pass before anything reaches `master`. The useful way to read the list is
 not "what does it run" but "what goes wrong in a repository that does not have it".
 
 | Check | Runs | Protects against |
@@ -172,11 +172,11 @@ those two narrow checks plus the same human review, not a replacement for it.
 
 ## Branching, versioning and releases
 
-Trunk-based development. `main` is always releasable, every change arrives through a
-short-lived branch and a pull request, and nobody pushes to `main` — including the
+Trunk-based development. `master` is always releasable, every change arrives through a
+short-lived branch and a pull request, and nobody pushes to `master` — including the
 maintainer, because the ruleset forbids it rather than because of an agreement.
 
-"Short-lived" means days. A branch open long enough to need a second merge from `main` is a
+"Short-lived" means days. A branch open long enough to need a second merge from `master` is a
 branch that should have been two pull requests.
 
 ### Rules are code
@@ -248,20 +248,34 @@ version. The real versions come from GitVersion at build time.
 
 ### What a tag produces, verified rather than assumed
 
-`GitVersion.yml` claims that a `v*.*.*` tag on `main` yields a release version and the same
-tag elsewhere does not. That is the versioning rule most easily assumed and most easily
-wrong, so it was tested in a throwaway clone rather than trusted:
+`GitVersion.yml` claims that a `v*.*.*` tag on `master` yields a release version and the
+same tag elsewhere does not. That is the versioning rule most easily assumed and most
+easily wrong, so it was tested in a throwaway clone rather than trusted:
 
 | Situation | Version produced | Release? |
 |---|---|---|
-| `main`, no tag | `0.1.0-3` | no |
-| `v1.0.0` tagged on a `main` commit | `1.0.0` | **yes** |
-| `v2.0.0` tagged on a commit off `main` | `2.0.1-side.1+0` | no |
-| back on `main`, with that stray `v2.0.0` still in the repository | `1.0.0` | yes, unchanged |
+| `master`, no tag | `0.1.0-3` | no |
+| `v1.0.0` tagged on a `master` commit | `1.0.0` | **yes** |
+| `v2.0.0` tagged on a commit off `master` | `2.0.1-side.1+0` | no |
+| back on `master`, with that stray `v2.0.0` still in the repository | `1.0.0` | yes, unchanged |
 
 The last row is the one worth keeping. A tag pushed to the wrong branch does not quietly
-raise `main`'s version — it stays on the branch it was pushed to, and it cannot produce a
+raise `master`'s version — it stays on the branch it was pushed to, and it cannot produce a
 release version there.
+
+One detail in the configuration looks like an error and is not. The trunk is declared under
+a key called `main`:
+
+```yaml
+branches:
+  main:
+    regex: ^master$
+```
+
+In GitVersion's configuration, `main` is the name of the *trunk role* inherited from the
+GitHubFlow preset — it is not a git branch name. The `regex` is what matches a real branch.
+Renaming the key to `master` would quietly detach these settings from the preset's trunk
+rules and give feature-branch behaviour to the trunk.
 
 ## How to read an architecture decision record
 
@@ -404,7 +418,7 @@ request) cannot be measured until the pipeline has run; see the table below.
 SC-004 requires that each blocking check be shown blocking, once, on a real pull request,
 with the result recorded here. This cannot be done from a working copy: it needs the
 repository to exist on GitHub with its ruleset applied, which is the one-time setup in
-[the quickstart](https://github.com/farzin2171/stepwise-saas/blob/main/specs/001-repo-foundation/quickstart.md).
+[the quickstart](https://github.com/farzin2171/stepwise-saas/blob/master/specs/001-repo-foundation/quickstart.md).
 
 Until those runs happen this table is empty, and an empty table is the honest state. A
 chapter that described results nobody had produced would be the exact failure this whole

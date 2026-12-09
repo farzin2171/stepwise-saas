@@ -105,7 +105,7 @@ public static class ObservabilityExtensions
 
     private static readonly JsonSerializerOptions ReadinessJson = new(JsonSerializerDefaults.Web)
     {
-        // A version like `0.1.0-7+Branch.main.Sha.abc` contains a `+`, which the
+        // A version like `0.1.0-7+Branch.master.Sha.abc` contains a `+`, which the
         // default encoder escapes to `+`. Any parser decodes that
         // correctly, but a person reading `curl .../health/ready` should not
         // have to. Relaxed encoding is safe here: this payload is never

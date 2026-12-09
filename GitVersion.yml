@@ -8,11 +8,16 @@
 # of GitVersion brings its improvements with it.
 workflow: GitHubFlow/v1
 
-# `main` is the trunk. A release version comes from a tag on a commit that is on
-# this branch, and from nowhere else (FR-040).
+# `master` is this repository's trunk. A release version comes from a tag on a
+# commit that is on it, and from nowhere else (FR-040).
+#
+# The key below is `main` and that is NOT a mistake: in GitVersion's
+# configuration `main` names the *trunk role* inherited from the GitHubFlow
+# preset, not a git branch. The `regex` is what matches an actual branch name.
+# Renaming the key would detach these settings from the preset's trunk rules.
 branches:
   main:
-    regex: ^master$|^main$
+    regex: ^master$
 
 # Tags are written `v1.2.3`; the `v` is a prefix, not part of the version. The
 # `?` is not optional punctuation - GitVersion parses `next-version` with this
@@ -27,7 +32,7 @@ next-version: '0.1.0'
 # Semantic version bumps come from the commit message, which this repository
 # already constrains to Conventional Commits via the `pr-title` check - and
 # because merges are squashed, the pull request title IS the commit message on
-# `main`. So the title that CONTRIBUTING.md asks for is the thing that moves the
+# `master`. So the title that CONTRIBUTING.md asks for is the thing that moves the
 # version, and there is no second convention to learn.
 #
 # `feat:` -> minor, `fix:`/`perf:` -> patch, `!` or BREAKING CHANGE -> major.

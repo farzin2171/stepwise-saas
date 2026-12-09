@@ -14,7 +14,7 @@ body:
 
         Each step produces an artifact under `specs/<nnn>-<name>/`, and the
         pull request implements the tasks rather than the issue. The workflow is
-        described in [CONTRIBUTING.md](https://github.com/farzin2171/stepwise-saas/blob/main/CONTRIBUTING.md) and in
+        described in [CONTRIBUTING.md](https://github.com/farzin2171/stepwise-saas/blob/master/CONTRIBUTING.md) and in
         chapter 00.
 
         So this issue is the **start** of that conversation, not a work item. A
@@ -23,7 +23,7 @@ body:
         know it worked. It does not need a design.
 
         If your idea belongs to a phase on the
-        [roadmap](https://github.com/farzin2171/stepwise-saas/blob/main/docs/roadmap.md) that has not happened yet, say
+        [roadmap](https://github.com/farzin2171/stepwise-saas/blob/master/docs/roadmap.md) that has not happened yet, say
         so — it may already be planned, and the answer may be "yes, in phase 6".
 
   - type: textarea

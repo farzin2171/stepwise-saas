@@ -5,7 +5,7 @@
 # what `id-token: write` grants - nothing is stored in the repository.
 #
 # This workflow is NOT a required check and must never become one: it runs only
-# on push to main, so it cannot report on a pull request, and a required check
+# on push to master, so it cannot report on a pull request, and a required check
 # that never reports on a pull request blocks every merge forever. What protects
 # a pull request is the `docs` job in ci.yml, which runs the same
 # `mkdocs build --strict` against the same pinned dependencies.
@@ -16,7 +16,7 @@ name: Docs
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   # Lets the maintainer republish without an empty commit, for instance after
   # enabling Pages for the first time.
   workflow_dispatch:

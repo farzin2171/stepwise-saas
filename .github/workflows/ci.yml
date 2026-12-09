@@ -22,9 +22,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [master]
   push:
-    branches: [main]
+    branches: [master]
 
 # Least privilege by default; jobs widen only what they need.
 permissions:
@@ -161,6 +161,6 @@ jobs:
         uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4
         with:
           # Blocks newly introduced vulnerabilities at moderate severity or
-          # above. Pre-existing findings on main do not block an unrelated
+          # above. Pre-existing findings on master do not block an unrelated
           # pull request - this compares the two ends of the diff.
           fail-on-severity: moderate

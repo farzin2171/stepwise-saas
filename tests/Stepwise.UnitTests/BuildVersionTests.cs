@@ -44,9 +44,9 @@ public sealed class BuildVersionTests
     [Fact]
     public void A_build_stamped_by_GitVersion_reports_its_informational_version()
     {
-        var assembly = AssemblyWith("1.4.0-7+Branch.main.Sha.abc123", stamped: true);
+        var assembly = AssemblyWith("1.4.0-7+Branch.master.Sha.abc123", stamped: true);
 
-        Assert.Equal("1.4.0-7+Branch.main.Sha.abc123", StepwiseBuild.ReadVersion(assembly));
+        Assert.Equal("1.4.0-7+Branch.master.Sha.abc123", StepwiseBuild.ReadVersion(assembly));
     }
 
     [Fact]

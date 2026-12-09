@@ -1,7 +1,7 @@
 # Enforce Conventional Commits on the pull request title.
 #
 # The title, not the commits: this repository merges by squash, so the pull
-# request title becomes the commit message on `main`. Checking the title is
+# request title becomes the commit message on `master`. Checking the title is
 # therefore checking exactly the text that ends up in the history, and it spares
 # contributors from rewriting a branch's commit messages to satisfy a linter.
 #

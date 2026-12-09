@@ -248,13 +248,24 @@ differ as documented; confirm a tag off `main` yields no release version.
   `.specify/workflows/speckit/workflow.yml` carries the Spec Kit tooling's own schema version.
   Nothing in `src/`, `tests/`, the build files or the workflows declares a version.
 
-  > **Branch-name mismatch — needs a decision.** This repository's trunk is **`master`**, but every
-  > piece of configuration written so far says **`main`**: `on: push: branches: [main]` in `ci.yml`,
-  > `codeql.yml` and `docs.yml`, the ruleset's target, and the spec's own language. As things stand
-  > no workflow would ever fire and no rule would ever apply. `GitVersion.yml` matches
-  > `^master$|^main$` so versioning works either way, but that is a patch over the mismatch, not a
-  > fix. Renaming the branch to `main` makes everything consistent; the alternative is rewriting
-  > every file to say `master`.
+  > **Branch-name mismatch — RESOLVED 2026-12-08 in favour of `master`.** Every workflow trigger,
+  > the ruleset's display name, the `GitVersion.yml` trunk regex, every repository URL and
+  > `edit_uri`, and the prose in `CONTRIBUTING.md`, the pull request template, the ruleset README,
+  > `docs/roadmap.md` and chapter 00 now say `master`. The ruleset's *condition* needed no change:
+  > it already targeted `~DEFAULT_BRANCH`.
+  >
+  > Three things deliberately still say `main`, and none is a branch reference:
+  > `.github/rulesets/main.json` is a filename the specification names; "the main reason" and "the
+  > main deliverable" in two decision records are English; and the trunk key in `GitVersion.yml` is
+  > GitVersion's own name for the **trunk role** inherited from the GitHubFlow preset, not a git
+  > branch — renaming it would detach the trunk settings from the preset and give the trunk
+  > feature-branch behaviour. That is called out in the file and in chapter 00.
+  >
+  > The FR-040 tag verification was **re-run against a `master` trunk** rather than having its
+  > recorded results relabelled: `master` untagged → `0.1.0-3`; `v1.0.0` on `master` → `1.0.0`
+  > with an empty pre-release tag; `v2.0.0` off `master` → `2.0.1-side.1+0`; back on `master` with
+  > the stray tag present → `1.0.0`, unchanged. Same results as the earlier `main` run, now true
+  > of this repository.
 
 **Checkpoint**: Versions are derived, reported, and correct for both tag cases.
 

@@ -42,7 +42,7 @@ README has a "Run it locally" section that takes a clean machine to a green buil
 ## Licences
 
 Two licences, because the repository holds two kinds of thing. The **source code** is
-licensed under the [MIT License](https://github.com/farzin2171/stepwise-saas/blob/main/LICENSE).
+licensed under the [MIT License](https://github.com/farzin2171/stepwise-saas/blob/master/LICENSE).
 The **prose** — this site, and the README, contribution and security documents — is published
 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so you may share and adapt
 it, including commercially, as long as you give credit and say what you changed.

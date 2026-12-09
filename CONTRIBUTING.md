@@ -41,8 +41,8 @@ reliable predictor rather than a hopeful one.
 
 ## Branches
 
-Trunk-based development: `main` is always releasable, and every change reaches
-it through a short-lived branch and a pull request. Nobody pushes to `main`,
+Trunk-based development: `master` is always releasable, and every change reaches
+it through a short-lived branch and a pull request. Nobody pushes to `master`,
 including the maintainer — the ruleset forbids it.
 
 Name a branch after the work, lower-case, hyphen-separated:
@@ -55,14 +55,14 @@ Name a branch after the work, lower-case, hyphen-separated:
 | Chores, dependencies, tooling | `chore/bump-mkdocs-material` |
 
 Short-lived means days, not weeks. A branch that is open long enough to need a
-merge from `main` twice is a branch that should have been two pull requests.
+merge from `master` twice is a branch that should have been two pull requests.
 
 ## Commit messages and pull request titles
 
 The **pull request title** follows
 [Conventional Commits](https://www.conventionalcommits.org/) and is enforced by
 the `pr-title` check. This repository merges by squash, so the title becomes the
-commit message on `main` — checking the title is checking the history.
+commit message on `master` — checking the title is checking the history.
 
 ```text
 <type>(<optional scope>): <subject>
@@ -147,7 +147,7 @@ lying.
 
 ## How pull requests are reviewed and merged
 
-Open the pull request against `main` and fill in the template. Then:
+Open the pull request against `master` and fill in the template. Then:
 
 1. The required checks run — the same set for a fork as for a branch in this
    repository, because no check reads a secret.
@@ -176,7 +176,7 @@ person has merge rights, the approval requirement is turned on, and
 `CODEOWNERS` stops being informational and starts gating.
 
 What *is* enforced, for everyone including the maintainer: changes arrive by
-pull request, every required check passes, history stays linear, and `main`
+pull request, every required check passes, history stays linear, and `master`
 cannot be force-pushed or deleted.
 
 ## Repository rules are code

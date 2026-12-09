@@ -1,7 +1,7 @@
 <!--
 Title: Conventional Commits, e.g. `feat(tenants): add the tenant catalog endpoint`.
 A check enforces it, and because this repository merges by squash, the title
-becomes the commit message on `main`. See CONTRIBUTING.md.
+becomes the commit message on `master`. See CONTRIBUTING.md.
 -->
 
 ## Linked spec or feature

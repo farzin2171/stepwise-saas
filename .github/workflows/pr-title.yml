@@ -1,0 +1,75 @@
+# Enforce Conventional Commits on the pull request title.
+#
+# The title, not the commits: this repository merges by squash, so the pull
+# request title becomes the commit message on `main`. Checking the title is
+# therefore checking exactly the text that ends up in the history, and it spares
+# contributors from rewriting a branch's commit messages to satisfy a linter.
+#
+# SECRET AUDIT (FR-014): this workflow reads no secret. GITHUB_TOKEN is the
+# per-run token GitHub mints automatically; it is read-only here and is
+# available to fork pull requests, so this check reports on an outside
+# contribution exactly as it does on the maintainer's own.
+
+name: PR title
+
+on:
+  pull_request:
+    # `edited` matters: a contributor who fixes the title must get a fresh
+    # green run without pushing a commit to trigger one.
+    #
+    # `pull_request`, not `pull_request_target`: the action only reads the title
+    # out of the event payload, so it needs none of the elevated context
+    # `pull_request_target` grants, and that trigger runs base-branch workflow
+    # code against a fork's pull request with a writable token - a footgun with
+    # nothing to gain here.
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pr-title:
+    name: pr-title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      # `pull-requests: read` is all the action needs to read the title. It is
+      # deliberately not `write`: this check reports a status, it does not
+      # comment on or relabel the pull request.
+      contents: read
+      pull-requests: read
+
+    steps:
+      - name: Check the title against Conventional Commits
+        uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          # The types this repository uses. Documented in CONTRIBUTING.md; keep
+          # the two lists in step.
+          types: |
+            feat
+            fix
+            docs
+            test
+            refactor
+            perf
+            build
+            ci
+            chore
+            revert
+          # Scopes are optional, and free-form when present, because the areas
+          # of this repository change every phase and a fixed list would be
+          # stale within two.
+          requireScope: false
+          # A title like `feat: Add the thing` reads as a sentence fragment that
+          # starts mid-capital in the changelog; lower case is the convention.
+          subjectPattern: ^(?![A-Z]).+[^.]$
+          subjectPatternError: |
+            The subject "{subject}" is invalid.
+            It must start with a lower-case letter and must not end with a full stop.
+            For example: feat(tenants): add the tenant catalog endpoint

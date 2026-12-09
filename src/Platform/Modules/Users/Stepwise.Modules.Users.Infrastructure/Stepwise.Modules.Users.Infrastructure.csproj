@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Adapters for the Users module (persistence, outbound calls). Referenced
+       only by the Platform API host. Will own the 'users' PostgreSQL schema. -->
+
+  <ItemGroup>
+    <ProjectReference Include="../Stepwise.Modules.Users.Core/Stepwise.Modules.Users.Core.csproj" />
+  </ItemGroup>
+
+</Project>

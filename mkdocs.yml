@@ -1,0 +1,96 @@
+# MkDocs configuration for the Stepwise SaaS guide.
+#
+# Built with `mkdocs build --strict` both in the pull-request check and in the
+# deploy job, so what blocks a pull request is exactly what would have been
+# published. Under --strict a broken internal link, a missing navigation target
+# or an unrecognised configuration key is an error, not a warning.
+
+site_name: Stepwise SaaS
+site_description: >-
+  A step-by-step guide that builds a multi-tenant SaaS platform in public,
+  one phase at a time.
+site_url: https://farzin2171.github.io/stepwise-saas/
+repo_url: https://github.com/farzin2171/stepwise-saas
+repo_name: stepwise-saas
+edit_uri: edit/main/docs/
+
+docs_dir: docs
+strict: true
+
+# --strict alone catches a link to a file that does not exist, but NOT a link to
+# an anchor that does not exist - verified by probe during implementation: a
+# link to `#no-such-anchor`, on this page or another, built clean. MkDocs 1.6's
+# own link validation closes that gap, so no third-party link-checking plugin is
+# needed. `unrecognized_links` is raised too: a relative link that resolves to
+# nothing is a typo worth failing on.
+#
+# External links are deliberately NOT validated. A required check must fail only
+# when the author has work to do, and someone else's server going down is not
+# the author's work.
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+theme:
+  name: material
+  features:
+    - content.action.edit      # "Edit this page" -> the repository
+    - content.code.copy
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - search.suggest
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        # ```mermaid fences render as diagrams rather than as code blocks.
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Roadmap: roadmap.md
+  - Guide:
+      - 00 - How this guide works: guide/00-how-this-guide-works.md
+  - Decisions:
+      - Index: adr/index.md
+      - ADR-0001 Record architecture decisions: adr/0001-record-architecture-decisions.md
+      - ADR-0002 Monorepo and modular monolith: adr/0002-monorepo-and-modular-monolith.md
+      - ADR-0003 GitHub and GitHub Actions: adr/0003-github-and-github-actions.md
+      - ADR-0005 Docker Compose for local orchestration: adr/0005-docker-compose-for-local-orchestration.md
+      - ADR-0007 MkDocs Material for docs: adr/0007-mkdocs-material-for-docs.md
+      - Template: adr/template.md
+  - Glossary: CONTEXT.md

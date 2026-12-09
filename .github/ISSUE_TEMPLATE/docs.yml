@@ -1,0 +1,47 @@
+name: Documentation issue
+description: Something on the site is wrong, missing, unclear or out of date.
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The guide is the product here, so "this paragraph confused me" is a real
+        bug and is welcome as one. You do not need to propose the fix.
+
+  - type: input
+    id: page
+    attributes:
+      label: Which page
+      description: The URL on the site, or the path under `docs/`.
+      placeholder: "docs/guide/00-how-this-guide-works.md"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem
+      options:
+        - "Wrong — it says something untrue"
+        - "Unclear — I could not follow it"
+        - "Missing — it does not cover something it should"
+        - "Out of date — the code has moved on"
+        - "Broken link or formatting"
+    validations:
+      required: true
+
+  - type: textarea
+    id: detail
+    attributes:
+      label: What is the problem?
+      description: Quote the passage if you can. For "unclear", saying what you thought it meant is more useful than saying it was unclear.
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording
+      description: Optional.
+    validations:
+      required: false

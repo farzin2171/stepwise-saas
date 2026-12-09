@@ -1,0 +1,15 @@
+# Code ownership for Stepwise SaaS (FR-035).
+#
+# This file exists so the maintainer is requested as a reviewer automatically on
+# every pull request. It is a request to look, NOT a gate that blocks the merge:
+# the ruleset in .github/rulesets/main.json sets `required_approving_review_count`
+# to 0, because GitHub forbids self-approval and a single maintainer cannot
+# approve their own work. See FR-018 and .github/rulesets/README.md.
+#
+# The ownership here is therefore informational today and load-bearing the day a
+# second person gains merge rights - at which point the review requirement is
+# turned on and these lines start gating. Keeping the file accurate now means
+# that switch is one setting rather than a research project.
+
+# Everything, unless a later line overrides it.
+*       @farzin2171

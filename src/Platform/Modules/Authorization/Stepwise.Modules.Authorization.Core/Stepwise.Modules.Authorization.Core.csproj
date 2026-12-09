@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Domain logic for the Authorization module. May reference its own Contracts and
+       nothing else - never Infrastructure. -->
+
+  <ItemGroup>
+    <ProjectReference Include="../Stepwise.Modules.Authorization.Contracts/Stepwise.Modules.Authorization.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

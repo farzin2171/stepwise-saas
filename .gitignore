@@ -424,3 +424,25 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# --- Stepwise SaaS additions ------------------------------------------------
+# MkDocs build output (the site is published from CI, never committed).
+site/
+
+# Python virtual environment used only to build the docs locally.
+.venv/
+venv/
+
+# Local environment overrides for deploy/docker-compose.yml. Ports and
+# passwords live here; deploy/.env.example is the committed template (FR-009).
+deploy/.env
+
+# Test results and other build artifacts produced by CI steps.
+artifacts/
+
+# The working roadmap. Kept on disk as the maintainer's planning document and
+# deliberately NOT published: it is written in the vocabulary of a specific
+# employer's internal systems, and this repository is clean-room (Principle II,
+# FR-019). The published summary of the same twelve phases lives in
+# docs/roadmap.md, written in neutral terms.
+stepwise-saas-roadmap.md

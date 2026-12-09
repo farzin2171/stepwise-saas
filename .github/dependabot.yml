@@ -1,0 +1,123 @@
+# Weekly, grouped dependency update pull requests for every package ecosystem
+# in this repository (FR-045).
+#
+# TITLES: every entry sets `commit-message.prefix`, and that is not cosmetic.
+# Dependabot's default title is "Bump X from 1 to 2", which the `pr-title`
+# required check rejects - it is not Conventional Commits. A prefix turns the
+# title into `chore(deps): bump x from 1 to 2`, which passes. Without this,
+# every update pull request would arrive permanently unmergeable, and the
+# obvious fix - exempting Dependabot from the check - would be the wrong one.
+#
+# GROUPING: one pull request per ecosystem per week, rather than one per
+# package. Twelve separate pull requests for twelve patch bumps is the fastest
+# way to teach a maintainer to stop reading them.
+#
+# Updates run the same required checks as any other pull request, because the
+# ruleset applies to the branch and not to the author.
+
+version: 2
+
+updates:
+  # ---------------------------------------------------------------- .NET -----
+  # Central package management: every version lives in Directory.Packages.props
+  # at the root, so one entry covers all fifteen projects.
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      dotnet:
+        patterns:
+          - "*"
+
+  # ------------------------------------------------------- .NET SDK pin -----
+  # global.json pins the SDK. The `dotnet-sdk` ecosystem exists for exactly
+  # this; the published options reference confirms the ecosystem but does not
+  # spell out its file handling, so treat this entry as unproven until a real
+  # pull request arrives from it. If none does, the SDK pin is a version a human
+  # has to remember - which is the one thing this repository is trying to avoid.
+  - package-ecosystem: dotnet-sdk
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: chore
+      include: scope
+
+  # ------------------------------------------------------ GitHub Actions -----
+  # `directory: /` is required and is not a shorthand for the repository root
+  # in the usual sense: Dependabot looks in .github/workflows itself. Writing
+  # `/.github/workflows` here finds nothing and fails silently, which is the
+  # kind of mistake that looks like "Dependabot just does not work".
+  #
+  # This entry is what keeps SHA-pinned actions current. Pinning to a commit
+  # stops drift in both directions, including away from upstream security
+  # fixes; Dependabot understands the `@sha # tag` form and rewrites both halves.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  # ------------------------------------------------------ Docker Compose -----
+  # `docker-compose`, NOT `docker`. The `docker` ecosystem reads Dockerfiles and
+  # Kubernetes manifests; pointed at a folder holding only a Compose file it
+  # reports "No Dockerfiles nor Kubernetes YAML found". This repository has no
+  # Dockerfile yet - images arrive in a later phase - so `docker` would be an
+  # entry that quietly covers nothing.
+  - package-ecosystem: docker-compose
+    directory: /deploy
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      local-environment:
+        patterns:
+          - "*"
+
+  # --------------------------------------------------------------- docs -----
+  # docs/requirements.txt, pinned exactly because the docs build is a required
+  # check. This entry is how those pins move without anyone editing them by
+  # hand.
+  - package-ecosystem: pip
+    directory: /docs
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Etc/UTC
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: docs
+      include: scope
+    groups:
+      mkdocs:
+        patterns:
+          - "*"

@@ -1,0 +1,40 @@
+<Solution>
+  <!--
+    Projects are added by T013 (Phase 2). An empty solution is a deliberate
+    checkpoint: it proves the SDK pin, the build props and the solution format
+    all work before any project depends on them.
+  -->
+  <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/Stepwise.BuildingBlocks.Observability/Stepwise.BuildingBlocks.Observability.csproj" />
+  </Folder>
+  <Folder Name="/src/Identity/">
+    <Project Path="src/Identity/Stepwise.Identity/Stepwise.Identity.csproj" />
+  </Folder>
+  <Folder Name="/src/Platform/">
+    <Project Path="src/Platform/Stepwise.Platform.Api/Stepwise.Platform.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Platform/Modules/" />
+  <Folder Name="/src/Platform/Modules/Authorization/">
+    <Project Path="src/Platform/Modules/Authorization/Stepwise.Modules.Authorization.Contracts/Stepwise.Modules.Authorization.Contracts.csproj" />
+    <Project Path="src/Platform/Modules/Authorization/Stepwise.Modules.Authorization.Core/Stepwise.Modules.Authorization.Core.csproj" />
+    <Project Path="src/Platform/Modules/Authorization/Stepwise.Modules.Authorization.Infrastructure/Stepwise.Modules.Authorization.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Platform/Modules/Tenants/">
+    <Project Path="src/Platform/Modules/Tenants/Stepwise.Modules.Tenants.Contracts/Stepwise.Modules.Tenants.Contracts.csproj" />
+    <Project Path="src/Platform/Modules/Tenants/Stepwise.Modules.Tenants.Core/Stepwise.Modules.Tenants.Core.csproj" />
+    <Project Path="src/Platform/Modules/Tenants/Stepwise.Modules.Tenants.Infrastructure/Stepwise.Modules.Tenants.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Platform/Modules/Users/">
+    <Project Path="src/Platform/Modules/Users/Stepwise.Modules.Users.Contracts/Stepwise.Modules.Users.Contracts.csproj" />
+    <Project Path="src/Platform/Modules/Users/Stepwise.Modules.Users.Core/Stepwise.Modules.Users.Core.csproj" />
+    <Project Path="src/Platform/Modules/Users/Stepwise.Modules.Users.Infrastructure/Stepwise.Modules.Users.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Portal/">
+    <Project Path="src/Portal/Stepwise.Portal.Bff/Stepwise.Portal.Bff.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Stepwise.ArchitectureTests/Stepwise.ArchitectureTests.csproj" />
+    <Project Path="tests/Stepwise.UnitTests/Stepwise.UnitTests.csproj" />
+  </Folder>
+</Solution>

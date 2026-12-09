@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- xUnit v3 test projects are executables. See chapter 00 for why v3. -->
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Versions live in Directory.Packages.props (FR-005). -->
+    <PackageReference Include="NetArchTest.Rules" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Platform\Modules\Authorization\Stepwise.Modules.Authorization.Contracts\Stepwise.Modules.Authorization.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Modules\Authorization\Stepwise.Modules.Authorization.Core\Stepwise.Modules.Authorization.Core.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Modules\Authorization\Stepwise.Modules.Authorization.Infrastructure\Stepwise.Modules.Authorization.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Modules\Tenants\Stepwise.Modules.Tenants.Contracts\Stepwise.Modules.Tenants.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Modules\Tenants\Stepwise.Modules.Tenants.Core\Stepwise.Modules.Tenants.Core.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Modules\Tenants\Stepwise.Modules.Tenants.Infrastructure\Stepwise.Modules.Tenants.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Modules\Users\Stepwise.Modules.Users.Contracts\Stepwise.Modules.Users.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Modules\Users\Stepwise.Modules.Users.Core\Stepwise.Modules.Users.Core.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Modules\Users\Stepwise.Modules.Users.Infrastructure\Stepwise.Modules.Users.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\BuildingBlocks\Stepwise.BuildingBlocks.Observability\Stepwise.BuildingBlocks.Observability.csproj" />
+  </ItemGroup>
+
+
+</Project>

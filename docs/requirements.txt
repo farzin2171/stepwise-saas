@@ -15,5 +15,5 @@ mkdocs==1.6.1
 # Zensical, which reads an existing mkdocs.yml. Noted here rather than acted on:
 # this is a pinned, working dependency with eighteen months of support left, and
 # migrating a four-page site is cheap whenever we choose to.
-mkdocs-material==9.8.2
-pymdown-extensions==13.1.2
+mkdocs-material==9.8.3
+pymdown-extensions==14.0
